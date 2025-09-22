@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Inscrições - Cheats Company</title>
+  <style>
+    body {
+      background: black;
+      color: #0f0;
+      font-family: monospace;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #020;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #0f0;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #0f0;
+      text-shadow: 0 0 8px #0f0;
+    }
+    #adminBtn {
+      background: #000;
+      color: #0f0;
+      border: 1px solid #0f0;
+      padding: 5px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-shadow: 0 0 6px #0f0;
+    }
+    #adminPanel {
+      display: none;
+      padding: 20px;
+      border: 2px solid #0f0;
+      margin: 20px;
+      border-radius: 10px;
+      background: rgba(0, 20, 0, 0.7);
+    }
+    #adminPanel h2 {
+      margin-top: 0;
+      color: #0f0;
+      text-shadow: 0 0 6px #0f0;
+    }
+    .userItem {
+      border: 1px dashed #0f0;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+    }
+    .userItem img {
+      max-width: 200px;
+      border: 1px solid #0f0;
+      border-radius: 4px;
+      display: block;
+      margin-top: 5px;
+    }
+    .section {
+      margin: 20px;
+      padding: 20px;
+      border: 2px solid #0f0;
+      border-radius: 10px;
+      background: rgba(0, 20, 0, 0.6);
+    }
+    .section h2 {
+      margin-top: 0;
+      text-shadow: 0 0 6px #0f0;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+      background: black;
+      color: #0f0;
+      border: 1px solid #0f0;
+    }
+    button {
+      padding: 10px 20px;
+      background: black;
+      color: #0f0;
+      border: 1px solid #0f0;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+    #statusMsg {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎮 CHEATS COMPANY</h1>
+    <button id="adminBtn">🔒 ADMIN</button>
+  </header>
+
+  <div class="section">
+    <h2>📢 Como Participar</h2>
+    <ol>
+      <li>Inscreva-se no canal <b>CHEATS COMPANY</b> no YouTube</li>
+      <li>Tire um print/screenshot comprovando a inscrição</li>
+      <li>⚠ OBRIGATÓRIO: Faça o upload do print abaixo</li>
+      <li>Aguarde análise dos administradores</li>
+      <li>Receba seu acesso VIP 🔔</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>📤 Enviar Comprovante</h2>
+    <label>Seu nome de usuário (Discord):</label><br>
+    <input type="text" id="username" placeholder="Digite seu nome de usuário"><br><br>
+
+    <div style="border:1px dashed #0f0;padding:20px;text-align:center;">
+      📸 Arraste e solte sua imagem aqui ou clique<br><br>
+      <input type="file" id="fileInput" style="display:none;">
+      <button id="selectBtn">SELECIONAR IMAGEM</button>
+      <p id="fileName"></p>
+      <br>
+      <button id="sendBtn">ENVIAR</button>
+      <p id="statusMsg"></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📊 Status das Inscrições</h2>
+    <p>[ Usuário: Exemplo1 ] [ Status: ✅ Aprovado ]</p>
+    <p>[ Usuário: Exemplo2 ] [ Status: ❌ Reprovado ]</p>
+  </div>
+
+  <!-- Painel secreto do admin -->
+  <div id="adminPanel">
+    <h2>📂 Área do Administrador</h2>
+    <!-- Os itens enviados pelo usuário vão aparecer aqui -->
+  </div>
+
+  <script>
+    // Painel de admin
+    const adminBtn = document.getElementById("adminBtn");
+    const adminPanel = document.getElementById("adminPanel");
+
+    adminBtn.addEventListener("click", () => {
+      const senha = prompt("Digite a senha de administrador:");
+      if (senha === "fsociety") {
+        adminPanel.style.display = "block";
+        window.scrollTo(0, document.body.scrollHeight);
+      } else {
+        alert("❌ Senha incorreta!");
+      }
+    });
+
+    // Seleção de arquivo
+    const selectBtn = document.getElementById("selectBtn");
+    const fileInput = document.getElementById("fileInput");
+    const fileName = document.getElementById("fileName");
+    const sendBtn = document.getElementById("sendBtn");
+    const username = document.getElementById("username");
+    const statusMsg = document.getElementById("statusMsg");
+
+    selectBtn.addEventListener("click", () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", () => {
+      if(fileInput.files.length > 0){
+        fileName.textContent = "Arquivo selecionado: " + fileInput.files[0].name;
+      } else {
+        fileName.textContent = "";
+      }
+    });
+
+    // Função ENVIAR e adicionar na área do admin
+    sendBtn.addEventListener("click", () => {
+      if(!username.value){
+        alert("Digite seu nome de usuário (Discord).");
+        return;
+      }
+      if(fileInput.files.length === 0){
+        alert("Selecione um arquivo primeiro.");
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        const fileData = e.target.result; // base64 da imagem
+
+        // Criar novo item no adminPanel
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "userItem";
+        itemDiv.innerHTML = `
+          <p><b>Usuário:</b> ${username.value}</p>
+          <p><b>Comprovante:</b></p>
+          <img src="${fileData}" alt="Comprovante">
+        `;
+        adminPanel.appendChild(itemDiv);
+
+        statusMsg.textContent = "✅ Comprovante enviado para a área do admin!";
+        fileInput.value = "";
+        fileName.textContent = "";
+        username.value = "";
+      }
+
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
